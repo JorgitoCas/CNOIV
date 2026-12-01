@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 01 - Incidente Equifax 2017 | CNO IV</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        navy: { 900: '#0B1120', 800: '#0F172A', 700: '#1E293B' },
+                        accent: { DEFAULT: '#FFC107', hover: '#FFB300', light: '#FFF8E1' },
+                        bgbase: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
+        .reveal-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .is-visible { opacity: 1; transform: translate(0, 0); }
+        .step-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .step-card:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08); border-color: #CBD5E1; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="index.html" class="inline-flex items-center text-sm font-medium text-slate-600 hover:text-navy-800 transition-colors group">
+            <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Volver al Inicio
+        </a>
+        <div class="flex items-center gap-4">
+            <a href="indice-portafolio.html" class="px-3.5 py-1.5 rounded-lg bg-accent text-navy-900 font-bold text-xs hover:bg-navy-900 hover:text-accent transition-all">
+                Índice-Portafolio
+            </a>
+            <div class="text-xs font-display font-bold tracking-widest text-slate-400 uppercase hidden sm:block">
+                Hall of Fame / Actividad 01
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Header -->
+<header class="pt-16 pb-12 px-6 bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto reveal-up">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 text-xs font-bold text-navy-900 bg-accent rounded-md uppercase tracking-wide">Actividad 01</span>
+            <span class="text-sm font-medium text-slate-500">CNO IV - Seguridad Informática • Análisis de Ciberataques</span>
+        </div>
+        <h1 class="font-display text-3xl md:text-5xl font-bold text-navy-800 mb-4 leading-tight">
+            Informe Ejecutivo sobre el Incidente de Hackeo a Equifax (2017)
+        </h1>
+        <p class="text-slate-600 text-base md:text-lg mb-6">
+            Análisis en grupo de un ciberataque real, su impacto empresarial, respuesta institucional y acciones posteriores al incidente.
+        </p>
+        <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-600">
+            <span class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">Entidad afectada: <strong class="text-navy-900">Equifax</strong></span>
+            <span class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">Fecha: <strong class="text-navy-900">14 de agosto de 2026</strong></span>
+            <span class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">Docente: <strong class="text-navy-900">Mtro. Servando López Contreras</strong></span>
+        </div>
+    </div>
+</header>
+
+<main class="py-12 px-6 max-w-4xl mx-auto space-y-14">
+
+    <!-- Sección 1: Equipo -->
+    <section class="reveal-up">
+        <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+            <span class="w-2 h-6 bg-accent rounded-full"></span>
+            1. Personal que Presenta el Informe (Equipo 4)
+        </h2>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">181850</strong> — Manuel Eduardo Hernández Gaytan</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">182455</strong> — Fabiola Calvillo Galván</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">181629</strong> — José Carlos Ojeda Camacho</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">184286</strong> — Rodríguez Jiménez Quetzal Olin</div>
+            <div class="p-3 rounded-lg bg-accent-light border border-accent"><strong class="text-navy-900">181512</strong> — Jorge Abraham Castelo Curioca</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">181583</strong> — Angel Aaron Acuña Quezada</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 sm:col-span-2"><strong class="text-navy-900">183511</strong> — David Campos Morado</div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Resumen Ejecutivo -->
+    <section class="reveal-up">
+        <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+            <span class="w-2 h-6 bg-accent rounded-full"></span>
+            2. Introducción y Contexto General
+        </h2>
+        <div class="bg-navy-800 text-white p-6 md:p-8 rounded-xl shadow-lg relative overflow-hidden space-y-4">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-accent opacity-10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+            <p class="text-slate-300 leading-relaxed relative z-10 text-base">
+                Durante el incidente de seguridad ocurrido en 2017, atacantes lograron acceso no autorizado al portal de disputas en línea de Equifax (ACIS), comprometiendo información personal de aproximadamente <strong class="text-white">145.5 millones de personas</strong>.
+            </p>
+            <div class="relative z-10 pt-2">
+                <h3 class="text-accent font-display font-bold text-sm uppercase tracking-wider mb-3">Factores Críticos que Facilitaron el Ataque</h3>
+                <ul class="space-y-2 text-slate-300 text-sm list-disc list-inside">
+                    <li><strong>Mala gestión de parches:</strong> la vulnerabilidad <code>CVE-2017-5638</code> en Apache Struts 2 tenía solución disponible meses antes sin haberse aplicado.</li>
+                    <li><strong>Deficiencias en detección:</strong> un certificado SSL expirado impidió inspeccionar tráfico saliente cifrado durante meses.</li>
+                    <li><strong>Falta de segmentación:</strong> ausencia de aislamiento entre bases de datos y credenciales almacenadas en texto plano.</li>
+                    <li><strong>Gobernanza y respuesta débiles:</strong> demora de 40 días desde la detección hasta la notificación pública.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Cronología -->
+    <section class="reveal-up">
+        <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+            <span class="w-2 h-6 bg-accent rounded-full"></span>
+            3. Cronología del Incidente
+        </h2>
+        <div class="step-card p-6 md:p-8 space-y-5">
+            <div class="border-l-4 border-accent pl-4">
+                <p class="text-xs font-bold uppercase text-slate-500">8 de marzo de 2017</p>
+                <p class="text-sm text-navy-900 font-medium">US-CERT notifica públicamente la vulnerabilidad crítica en Apache Struts 2.</p>
+            </div>
+            <div class="border-l-4 border-accent pl-4">
+                <p class="text-xs font-bold uppercase text-slate-500">13 de mayo de 2017</p>
+                <p class="text-sm text-navy-900 font-medium">Los atacantes explotan <code>CVE-2017-5638</code> e ingresan sin autorización al servicio ACIS.</p>
+            </div>
+            <div class="border-l-4 border-accent pl-4">
+                <p class="text-xs font-bold uppercase text-slate-500">29 – 30 de julio de 2017 (76 días después)</p>
+                <p class="text-sm text-navy-900 font-medium">El equipo de seguridad detecta actividad sospechosa, saca de línea la aplicación web y aplica el parche.</p>
+            </div>
+            <div class="border-l-4 border-accent pl-4">
+                <p class="text-xs font-bold uppercase text-slate-500">2 de agosto de 2017</p>
+                <p class="text-sm text-navy-900 font-medium">Equifax contrata a Mandiant para el análisis forense, revelando 143 millones de clientes afectados en EE. UU. y ~209,000 números de tarjetas de crédito.</p>
+            </div>
+            <div class="border-l-4 border-navy-800 pl-4">
+                <p class="text-xs font-bold uppercase text-slate-500">7 de septiembre de 2017 (40 días tras detección)</p>
+                <p class="text-sm text-navy-900 font-medium">Equifax anuncia públicamente la brecha y habilita herramientas de verificación para los consumidores.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Tabla Técnica -->
+    <section class="reveal-up">
+        <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+            <span class="w-2 h-6 bg-accent rounded-full"></span>
+            4. Tabla Técnica del Ataque
+        </h2>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-navy-800 text-white font-display">
+                        <tr>
+                            <th class="px-5 py-3.5 w-1/3">Elemento</th>
+                            <th class="px-5 py-3.5">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Tipo de ataque</td><td class="px-5 py-3">Data Breach (Fuga masiva de datos).</td></tr>
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Actor atacante</td><td class="px-5 py-3">Miembros del Ejército Popular de Liberación (PLA) de China.</td></tr>
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Vector de entrada</td><td class="px-5 py-3">Solicitudes HTTP malintencionadas al servicio ACIS.</td></tr>
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Vulnerabilidad explotada</td><td class="px-5 py-3"><code>CVE-2017-5638</code> — Fallo en el analizador Jakarta Multipart de Apache Struts 2.</td></tr>
+                        <tr>
+                            <td class="px-5 py-3 font-semibold text-navy-900">Etapas (MITRE ATT&amp;CK)</td>
+                            <td class="px-5 py-3">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Explotación inicial del fallo en Apache Struts 2.</li>
+                                    <li>Ejecución remota de comandos vía servidor web.</li>
+                                    <li>Reconocimiento interno de bases de datos y credenciales en texto plano.</li>
+                                    <li>Movimiento lateral hacia servidores relacionados con credenciales comprometidas.</li>
+                                    <li>Exfiltración de datos sensibles en ráfagas controladas.</li>
+                                </ol>
+                            </td>
+                        </tr>
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Sistemas comprometidos</td><td class="px-5 py-3">Automated Consumer Interview System (ACIS), 51 bases de datos con PII y servidores Apache Struts 2.</td></tr>
+                        <tr><td class="px-5 py-3 font-semibold text-navy-900">Duración del incidente</td><td class="px-5 py-3">76 días de exfiltración no detectada (13 de mayo al 7 de septiembre de 2017).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Modelo CIA y Costos -->
+    <section class="reveal-up space-y-8">
+        <div>
+            <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+                <span class="w-2 h-6 bg-accent rounded-full"></span>
+                5. Evaluación del Impacto (Modelo CIA)
+            </h2>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-navy-800 text-white font-display">
+                            <tr>
+                                <th class="px-5 py-3.5">Principio</th>
+                                <th class="px-5 py-3.5">Descripción del impacto</th>
+                                <th class="px-5 py-3.5">Evidencia</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-600">
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Confidencialidad</td><td class="px-5 py-3">Exfiltración de nombres, números de seguro social, fechas de nacimiento, direcciones y licencias de conducir.</td><td class="px-5 py-3">GAO-18-559 (2018)</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Integridad</td><td class="px-5 py-3">Compromiso del servicio ACIS y acceso a 3 bases de datos asociadas más 48 sin relación directa.</td><td class="px-5 py-3">GAO-18-559 (2018)</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Disponibilidad</td><td class="px-5 py-3">Interrupción del servicio ACIS tras la desconexión aplicada por la empresa.</td><td class="px-5 py-3">GAO-18-559 (2018)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+                <span class="w-2 h-6 bg-accent rounded-full"></span>
+                6. Cálculo del Costo Total del Ciberataque
+            </h2>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-navy-800 text-white font-display">
+                            <tr>
+                                <th class="px-5 py-3.5">Tipo de costo</th>
+                                <th class="px-5 py-3.5">Descripción</th>
+                                <th class="px-5 py-3.5">Estimación (MXN)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-600">
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Pérdidas operativas</td><td class="px-5 py-3">Desconexión del portal de disputas, paro temporal TI durante análisis forense y salida forzada del CEO, CIO y CSO.</td><td class="px-5 py-3 font-mono">1,504 MDP</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Daños reputacionales</td><td class="px-5 py-3">Caída del 34% del valor de mercado (acciones a un mínimo de 92.98 USD).</td><td class="px-5 py-3 font-mono">94,000 MDP</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Costos técnicos</td><td class="px-5 py-3">Honorarios forenses (Mandiant), asesores y modernización obligatoria de seguridad TI.</td><td class="px-5 py-3 font-mono">23,500 MDP</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Costos legales / regulatorios</td><td class="px-5 py-3">Acuerdos legales entre 525 y 700 millones de dólares.</td><td class="px-5 py-3 font-mono">13,536 MDP</td></tr>
+                            <tr><td class="px-5 py-3 font-semibold text-navy-900">Pago de rescate</td><td class="px-5 py-3">No se reportó pago de rescate (acusación del DOJ contra 4 miembros del PLA).</td><td class="px-5 py-3 font-mono">N/A</td></tr>
+                            <tr class="bg-accent-light font-bold text-navy-900"><td colspan="2" class="px-5 py-3.5">TOTAL ESTIMADO</td><td class="px-5 py-3.5 font-mono">131,000 MDP</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 6: Lecciones y Conclusiones -->
+    <section class="reveal-up grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-amber-500">
+            <h2 class="font-display text-xl font-bold text-navy-800 mb-4">Lecciones Aprendidas</h2>
+            <ul class="list-disc list-inside text-slate-600 text-sm space-y-2">
+                <li>Implementar gestión automatizada y continua de parches críticos.</li>
+                <li>Segmentar bases de datos para evitar compromisos en cascada.</li>
+                <li>Eliminar credenciales administrativas en texto plano.</li>
+                <li>Monitorear vencimientos de certificados SSL y tráfico saliente.</li>
+            </ul>
+        </div>
+        <div class="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-green-500">
+            <h2 class="font-display text-xl font-bold text-navy-800 mb-4">Conclusiones Estratégicas</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                La ciberseguridad debe tratarse como un eje estratégico de negocio y no únicamente técnico. Priorizar el monitoreo proactivo, la gobernanza de datos y los planes de comunicación ante incidentes es indispensable para proteger la sostenibilidad y la confianza institucional.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección 7: Visor PDF Original -->
+    <section class="reveal-up mt-12">
+        <h2 class="font-display text-2xl font-bold text-navy-800 mb-6 flex items-center gap-2">
+            <span class="w-2 h-6 bg-accent rounded-full"></span>
+            7. Evidencia Documental Original
+        </h2>
+        <div class="bg-white p-6 md:p-8 rounded-xl border border-slate-200 shadow-sm text-center">
+            <p class="text-slate-600 mb-6">Consulta o descarga el informe ejecutivo original en formato PDF de la Actividad 01.</p>
+            <iframe src="Equipo4-act01.pdf" class="w-full h-[700px] rounded-lg border-2 border-slate-200 mb-8 shadow-inner" title="Reporte Actividad 01 - Equifax"></iframe>
+            <a href="Equipo4-act01.pdf" download="Equipo4-act01.pdf" class="inline-flex items-center gap-3 bg-accent text-navy-900 font-bold px-8 py-4 rounded-full hover:bg-navy-900 hover:text-accent transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Descargar Documento (PDF)
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="border-t border-gray-200 bg-white mt-12 py-10 text-center">
+    <h3 class="font-display font-bold text-accent text-xl mb-2">Road to Hall of Fame</h3>
+    <p class="text-slate-500 text-sm mb-1">Portafolio Digital de Ciberseguridad &copy; 2026.</p>
+    <p class="text-slate-400 text-xs">Jorge Abraham Castelo Curioca - Ingeniería en TI</p>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+</script>
+</body>
+</html>
