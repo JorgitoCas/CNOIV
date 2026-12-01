@@ -7,7 +7,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Variables (Paleta Cálida y Calmada) */
     :root {
       --bg-body: #f8f7f4;
       --bg-card: #ffffff;
@@ -29,32 +28,40 @@
       color: var(--text-main);
       line-height: 1.7;
       overflow-x: hidden;
-      background-image: radial-gradient(circle at 10% 20%, rgba(184, 134, 11, 0.03) 0%, transparent 20%),
-      radial-gradient(circle at 90% 80%, rgba(92, 64, 51, 0.03) 0%, transparent 20%);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(184, 134, 11, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(92, 64, 51, 0.03) 0%, transparent 20%);
     }
 
-    /* Header */
+    /* Header y Menú Superior */
     header {
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       padding: 1rem 5%;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-      border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+      border-bottom: 1px solid rgba(184, 134, 11, 0.12);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
     }
 
     .hamburger {
-      font-size: 2rem;
+      font-size: 1.8rem;
       color: var(--secondary);
       background: none;
       border: none;
       cursor: pointer;
-      margin-right: 1.5rem;
-      transition: transform 0.3s;
+      margin-right: 1.2rem;
+      transition: transform 0.3s, color 0.3s;
     }
     .hamburger:hover { transform: scale(1.1); color: var(--primary); }
 
@@ -67,6 +74,39 @@
     }
     .header-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
 
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .top-nav a:hover, .top-nav a.active {
+      color: var(--secondary);
+      background-color: rgba(184, 134, 11, 0.08);
+    }
+
+    .top-nav a.nav-highlight {
+      background: var(--gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(92, 64, 51, 0.18);
+    }
+
+    .top-nav a.nav-highlight:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(92, 64, 51, 0.28);
+      color: #ffffff;
+    }
+
     /* Menú Lateral */
     .sidebar {
       height: 100vh;
@@ -74,35 +114,34 @@
       position: fixed;
       top: 0;
       left: 0;
-      background-color: rgba(253, 252, 250, 0.97);
+      background-color: rgba(253, 252, 250, 0.98);
       backdrop-filter: blur(15px);
       overflow-x: hidden;
       transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      padding-top: 80px;
+      padding-top: 85px;
       z-index: 99;
       box-shadow: 10px 0 30px rgba(92, 64, 51, 0.08);
-      border-right: 1px solid rgba(184, 134, 11, 0.1);
+      border-right: 1px solid rgba(184, 134, 11, 0.12);
     }
 
     .sidebar a {
-      padding: 15px 30px;
+      padding: 14px 28px;
       text-decoration: none;
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-muted);
       display: block;
       transition: all 0.3s;
       border-left: 4px solid transparent;
+      white-space: nowrap;
     }
 
     .sidebar a:hover, .sidebar a.active {
       color: var(--secondary);
-      background-color: rgba(184, 134, 11, 0.05);
+      background-color: rgba(184, 134, 11, 0.06);
       border-left: 4px solid var(--primary);
-      padding-left: 40px;
+      padding-left: 36px;
     }
-
-    .sidebar .disabled { opacity: 0.4; pointer-events: none; font-size: 0.95rem; }
 
     /* Contenedor y Tarjetas */
     .container {
@@ -116,7 +155,12 @@
 
     @media (min-width: 768px) {
       .container { grid-template-columns: 1fr 1fr; }
-      .hero-section, .contact-section { grid-column: 1 / -1; }
+      .full-width { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 767px) {
+      header { flex-wrap: wrap; }
+      .top-nav { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
     }
 
     .card {
@@ -127,7 +171,7 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(92, 64, 51, 0.04);
+      border: 1px solid rgba(92, 64, 51, 0.05);
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 
@@ -166,7 +210,23 @@
     }
     .hero-section h2 { color: white; justify-content: center; font-size: 2.2rem; margin-bottom: 1rem; border-bottom: none; }
     .hero-section::before { display: none; }
-    .hero-section p { font-size: 1.1rem; opacity: 0.95; max-width: 800px; margin: 0 auto; font-weight: 300; }
+    .hero-section p { font-size: 1.05rem; opacity: 0.95; max-width: 800px; margin: 0 auto 1.8rem auto; font-weight: 300; }
+
+    .hero-btn {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+    }
 
     /* Tags Tecnológicos */
     .tech-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1rem; }
@@ -178,6 +238,48 @@
       font-size: 0.85rem;
       font-weight: 600;
       border: 1px solid rgba(184, 134, 11, 0.2);
+    }
+
+    /* Acceso Rápido a Actividades */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .quick-link {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background-color: #faf9f7;
+      border: 1px solid rgba(184, 134, 11, 0.18);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+    }
+
+    .quick-link:hover {
+      background-color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(92, 64, 51, 0.08);
+    }
+
+    .quick-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .quick-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 0.2rem;
     }
 
     /* Formulario */
@@ -192,7 +294,12 @@
       font-size: 0.95rem;
       transition: all 0.3s;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); background-color: #fff; box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15); }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #fff;
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+    }
 
     button[type="submit"] {
       background: var(--gradient);
@@ -208,7 +315,14 @@
     }
     button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(92, 64, 51, 0.25); }
 
-    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: var(--text-muted); margin-top: 2rem; border-top: 1px solid rgba(92, 64, 51, 0.1); }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+      border-top: 1px solid rgba(92, 64, 51, 0.1);
+    }
   </style>
 </head>
 <body>
@@ -216,26 +330,35 @@
 <!-- MENÚ LATERAL -->
 <nav id="sideMenu" class="sidebar">
   <a href="index.html" class="active">Inicio</a>
+  <a href="indice-portafolio.html">Índice-Portafolio</a>
   <a href="parcial1.html">Parcial I</a>
-  <a href="#" class="disabled">Parcial II (Próximamente)</a>
-  <a href="#" class="disabled">Parcial III (Próximamente)</a>
+  <a href="Proyecto1.html" target="_blank" rel="noopener noreferrer">Proyecto 01</a>
+  <a href="PR02.html" target="_blank" rel="noopener noreferrer">Proyecto 02</a>
+  <a href="PR03.html" target="_blank" rel="noopener noreferrer">Proyecto 03</a>
 </nav>
 
 <header>
-  <button class="hamburger" onclick="toggleNav()">☰</button>
-  <div class="header-info">
-    <h1>CNO IV – Seguridad Informática</h1>
-    <p>Jorge Abraham Castelo Curioca | Univ. Politécnica de San Luis Potosí | Semestre 2026</p>
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleNav()" aria-label="Abrir menú">&#9776;</button>
+    <div class="header-info">
+      <h1>CNO IV – Seguridad Informática</h1>
+      <p>Jorge Abraham Castelo Curioca | Univ. Politécnica de San Luis Potosí | Semestre 2026</p>
+    </div>
   </div>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <a href="index.html" class="active">Inicio</a>
+    <a href="parcial1.html">Parcial I</a>
+    <a href="indice-portafolio.html" class="nav-highlight">Índice-Portafolio</a>
+  </nav>
 </header>
 
 <main class="container">
-  <section class="card hero-section">
+  <section class="card hero-section full-width">
     <h2>Portafolio Digital de Evidencias</h2>
     <p>Este espacio funciona como contenedor oficial de las evidencias académicas del curso. Su propósito es documentar el proceso de aprendizaje, reflejando un orden lógico, documentación estructurada y una presentación profesional.</p>
+    <a href="indice-portafolio.html" class="hero-btn">Consultar Índice-Portafolio Completo</a>
   </section>
 
-  <!-- PERFIL ACTUALIZADO -->
   <section class="card">
     <h2>Perfil del Estudiante</h2>
     <p><strong>Estudiante de Ingeniería en Tecnologías de la Información y Sistemas.</strong></p>
@@ -255,41 +378,4 @@
     <h2>Arquitectura del Sitio</h2>
     <p>Desarrollado bajo estándares modernos para garantizar eficiencia y seguridad estática:</p>
     <ul style="margin-left: 20px; color: var(--text-muted); margin-top: 1rem;">
-      <li style="margin-bottom: 10px;"><strong>Stack Tecnológico:</strong> HTML5, CSS3 y JavaScript nativo.</li>
-      <li style="margin-bottom: 10px;"><strong>Plataforma de Hosting:</strong> GitHub Pages.</li>
-      <li style="margin-bottom: 10px;"><strong>Control de Versiones:</strong> Git y GitHub.</li>
-      <li><strong>Seguridad:</strong> Cifrado de extremo a extremo mediante certificado SSL (HTTPS).</li>
-    </ul>
-  </section>
-
-  <section class="card contact-section">
-    <h2>Contacto Institucional</h2>
-    <p style="color: var(--text-muted);">Para consultas o retroalimentación sobre las evidencias presentadas. El sistema generará una respuesta de confirmación automática.</p>
-    <form action="https://formsubmit.co/TU_CORREO_AQUI@ejemplo.com" method="POST">
-      <input type="hidden" name="_subject" value="Nuevo mensaje - Portafolio">
-      <input type="hidden" name="_autoresponse" value="Estimado/a, he recibido su mensaje desde mi portafolio. Le daré seguimiento a la brevedad. Atentamente, Jorge Castelo.">
-      <input type="hidden" name="_template" value="table">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-        <input type="text" name="nombre" placeholder="Nombre completo" required>
-        <input type="email" name="email" placeholder="Correo electrónico" required>
-      </div>
-      <textarea name="mensaje" rows="4" placeholder="Redacte su mensaje aquí..." required></textarea>
-      <button type="submit">Enviar Mensaje</button>
-    </form>
-  </section>
-</main>
-
-<footer>
-  <p>&copy; 2026 Jorge Abraham Castelo Curioca. Desarrollado para la asignatura CNO IV - Seguridad Informática.</p>
-</footer>
-
-<script>
-  let menuOpen = false;
-  function toggleNav() {
-    const sidebar = document.getElementById("sideMenu");
-    if (!menuOpen) { sidebar.style.width = "280px"; menuOpen = true; }
-    else { sidebar.style.width = "0"; menuOpen = false; }
-  }
-</script>
-</body>
-</html>
+      <li style="margin-bottom: 10px;"><strong>
